@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo Group Chat: your repos are talking about you</title>
+<meta name="description" content="Type a GitHub username and read the group chat your repos have been having without you. Free, no login, no AI.">
+<meta property="og:type" content="website"><meta property="og:title" content="Your repos have a group chat. You’re not in it."><meta property="og:description" content="Type a GitHub username and read what they’ve been saying.">
+<meta property="og:url" content="https://repo-group-chat.vercel.app/"><meta property="og:image" content="https://repo-group-chat.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://repo-group-chat.vercel.app/"><meta name="author" content="Savi Saluwadana"><meta name="theme-color" content="#FFB9D4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <section class="ask">
+    <h1>Your repos have a group chat. You’re not in it.</h1>
+    <p class="lead">Type a GitHub username and read what they’ve been saying.</p>
+    <form id="form" novalidate>
+      <label for="user">GitHub username</label>
+      <div class="row"><input id="user" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="60"><button id="go">Read the chat</button></div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+    <div class="share" id="share" hidden>
+      <h2>Share the evidence</h2>
+      <canvas id="pic" width="1080" height="1350" role="img" aria-label="Picture of the chat"></canvas>
+      <div class="pager"><button type="button" class="plain" id="prev" aria-label="Previous moment">Back</button><span id="where"></span><button type="button" class="plain" id="next" aria-label="Next moment">Next moment</button></div>
+      <div class="acts"><button type="button" id="post">Post on X</button><button type="button" class="plain" id="save">Save picture</button><button type="button" class="plain" id="copy">Copy picture</button></div>
+      <p class="msg" id="smsg" role="status"></p>
+    </div>
+  </section>
+  <section class="chat" aria-label="Group chat">
+    <header><div class="faces" id="faces"></div><div><strong id="title"></strong><span id="count"></span></div></header>
+    <div class="log" id="log" role="log" aria-live="off" tabindex="0" aria-label="Messages"></div>
+    <div class="bar"><span id="typing"></span><button type="button" class="plain" id="skip">Skip to the end</button><button type="button" class="plain" id="again" hidden>Read another chat</button></div>
+  </section>
+</main>
+<footer><p>The jokes are written by hand and picked using public GitHub data. Your repos did not really say this. Probably.</p><p>Made by <a href="https://savisaluwadana.github.io/">Savi Saluwadana</a>. Not affiliated with GitHub. Nothing is stored.</p></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
